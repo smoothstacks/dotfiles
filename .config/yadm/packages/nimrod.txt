@@ -75,8 +75,6 @@ edk2-ovmf
 efibootmgr
 efitools
 egl-wayland
-elephant
-elephant-desktopapplications
 epic-games-launcher-bin
 ethtool
 exfatprogs
@@ -315,7 +313,6 @@ visual-studio-code-bin
 vlc
 vlc-plugins-all
 vulkan-radeon
-walker
 watchexec
 waybar
 wayland-protocols
