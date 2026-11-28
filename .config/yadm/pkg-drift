@@ -5,10 +5,12 @@ set -euo pipefail
 
 dir="$HOME/.config/yadm/packages"
 host="$(hostname)"
-declared=$(cat "$dir/common.txt" "$dir/$host.txt" 2>/dev/null | sed 's/#.*//; /^\s*$/d' | sort -u)
+strip() { sed 's/#.*//; /^\s*$/d' "$@" 2>/dev/null | sort -u; }
+declared=$(strip "$dir/common.txt" "$dir/$host.txt")
+ignored=$(strip "$dir/common.txt" "$dir/$host.txt" "$dir/cachyos-base.txt")
 installed=$(pacman -Qqe | sort -u)
 
-extra=$(comm -13 <(echo "$declared") <(echo "$installed"))
+extra=$(comm -13 <(echo "$ignored") <(echo "$installed"))
 missing=$(comm -23 <(echo "$declared") <(echo "$installed"))
 
 if [[ -n "$extra" ]]; then
