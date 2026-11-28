@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Run by `yadm clone --bootstrap` or `yadm bootstrap`. Safe to re-run.
+set -euo pipefail
+
+dir="$HOME/.config/yadm/packages"
+host="$(hostname)"
+
+lists=("$dir/common.txt")
+[[ -f "$dir/$host.txt" ]] && lists+=("$dir/$host.txt") \
+  || echo "note: no $dir/$host.txt, installing common packages only"
+
+# Install anything declared but missing (repo + AUR via paru).
+mapfile -t pkgs < <(cat "${lists[@]}" | sed 's/#.*//; /^\s*$/d' | sort -u)
+missing=()
+for p in "${pkgs[@]}"; do pacman -Qq "$p" &>/dev/null || missing+=("$p"); done
+if ((${#missing[@]})); then
+  paru -S --needed "${missing[@]}"
+fi
+
+# Fish plugins (fisher reads ~/.config/fish/fish_plugins).
+if command -v fish &>/dev/null; then
+  fish -c 'type -q fisher && fisher update' || true
+fi
+
+# User services.
+systemctl --user daemon-reload
+systemctl --user enable --now kanata.service || true
+
+echo
+echo "Drift check: run ~/.config/yadm/pkg-drift"

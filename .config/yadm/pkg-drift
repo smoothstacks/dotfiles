@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Report differences between declared package lists and what's installed.
+# Read-only: prints suggested commands, never changes anything.
+set -euo pipefail
+
+dir="$HOME/.config/yadm/packages"
+host="$(hostname)"
+declared=$(cat "$dir/common.txt" "$dir/$host.txt" 2>/dev/null | sed 's/#.*//; /^\s*$/d' | sort -u)
+installed=$(pacman -Qqe | sort -u)
+
+extra=$(comm -13 <(echo "$declared") <(echo "$installed"))
+missing=$(comm -23 <(echo "$declared") <(echo "$installed"))
+
+if [[ -n "$extra" ]]; then
+  echo "Installed but not declared (add to $host.txt/common.txt, or remove):"
+  echo "$extra" | sed 's/^/  /'
+fi
+if [[ -n "$missing" ]]; then
+  echo "Declared but not explicitly installed (run yadm bootstrap):"
+  echo "$missing" | sed 's/^/  /'
+fi
+[[ -z "$extra$missing" ]] && echo "No package drift on $host."
+exit 0
