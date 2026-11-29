@@ -23,6 +23,7 @@ epic-games-launcher-bin
 ex-vi-compat
 eyedropper
 feh
+fisher
 flameshot
 freecad
 fuzzel

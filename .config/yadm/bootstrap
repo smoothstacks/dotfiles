@@ -17,9 +17,13 @@ if ((${#missing[@]})); then
   paru -S --needed "${missing[@]}"
 fi
 
-# Fish plugins (fisher reads ~/.config/fish/fish_plugins).
+# Fish plugins: fisher installs what ~/.config/fish/fish_plugins lists
+# (plugin files aren't tracked). Then replay the tide prompt settings.
+# Regenerate tide-settings.fish after `tide configure` with:
+#   fish -c 'for v in (set -Un | string match "tide_*" | sort); echo set -U $v (string escape -- $$v); end' > ~/.config/yadm/tide-settings.fish
 if command -v fish &>/dev/null; then
-  fish -c 'type -q fisher && fisher update' || true
+  fish -c 'fisher update' || true
+  fish "$HOME/.config/yadm/tide-settings.fish" || true
 fi
 
 # User services.
