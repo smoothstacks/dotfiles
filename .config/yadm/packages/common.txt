@@ -97,6 +97,7 @@ rust-analyzer
 rustup
 scrcpy
 signal-desktop
+socat
 spotify-player
 starship
 steam
