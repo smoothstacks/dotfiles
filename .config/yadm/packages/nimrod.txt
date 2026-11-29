@@ -1,11 +1,9 @@
 android-tools
-audio-recorder
 awww
 aylurs-gtk-shell-git
 bacon
 blender
 brightnessctl
-chezmoi
 claude-code
 colord
 coolercontrol
@@ -62,7 +60,6 @@ libreoffice-fresh
 libvirt
 lidm
 lidm-systemd
-linux-headers
 lshw
 lua-language-server
 lxqt-policykit
@@ -110,7 +107,6 @@ unityhub
 usbip
 uwsm
 virt-manager
-virtualbox-guest-utils
 visual-studio-code-bin
 vlc
 watchexec
