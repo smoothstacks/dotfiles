@@ -26,6 +26,19 @@ if command -v fish &>/dev/null; then
   fish "$HOME/.config/yadm/tide-settings.fish" || true
 fi
 
+# System config: files under ~/.config/yadm/etc mirror /etc (yadm only tracks $HOME).
+# NetworkManager uses iwd as its wifi backend so impala works.
+etc_src="$HOME/.config/yadm/etc"
+nm_conf=NetworkManager/conf.d/wifi_backend.conf
+if ! cmp -s "$etc_src/$nm_conf" "/etc/$nm_conf"; then
+  sudo install -Dm644 "$etc_src/$nm_conf" "/etc/$nm_conf"
+  # Enable only (no --now): switching live would drop wifi mid-bootstrap.
+  sudo systemctl disable wpa_supplicant.service || true
+  sudo systemctl enable iwd.service
+  echo "note: wifi backend set to iwd; reboot (or restart NetworkManager) to apply,"
+  echo "      then reconnect wifi once via impala - saved passwords don't carry over."
+fi
+
 # User services.
 systemctl --user daemon-reload
 systemctl --user enable --now kanata.service || true

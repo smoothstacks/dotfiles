@@ -47,6 +47,8 @@ hyprpolkitagent
 hyprshot
 hyprshutdown
 impala
+# iwd: NetworkManager wifi backend (see etc/NetworkManager)
+iwd
 inky
 iptables
 jellyfin-server
