@@ -146,7 +146,7 @@
     "format-disconnected": "󰖪 Disconnected",
     // "format-alt": "{ifname}: {ipaddr}/{cidr}",
     "tooltip-format": "{ifname}: {ipaddr}",
-    "on-click": "alacritty -e nmtui",
+    "on-click": "alacritty -e impala",
   },
 
   "pulseaudio": {
